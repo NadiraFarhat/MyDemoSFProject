@@ -1,0 +1,21 @@
+SELECT AccountId, Account.Name
+        FROM Contact
+        WHERE FirstName='Jane' AND LastName = 'Grey'
+
+SELECT Candidate__c, Candidate__r.Name
+    FROM Job_Application__c
+    WHERE Name = 'JA-00001'
+
+SELECT Id, Name, Country__c, US_Citizen__c, Years_of_Experience__c 
+FROM Candidate__c 
+WHERE Country__c = 'USA' 
+  AND US_Citizen__c = false
+  AND Years_of_Experience__c < 5
+
+SELECT Id, Name, Roles,
+       (SELECT Id, Interviewer__r.Name, Interviewer__r.Role__c 
+        FROM Position_Interviewers__r)
+FROM Position__c 
+WHERE Roles = 'Senior' 
+  AND Id IN (SELECT Position__c FROM Position_Interviewer__c)
+
